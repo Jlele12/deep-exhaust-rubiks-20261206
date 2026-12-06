@@ -23,9 +23,9 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Deterministic probe budgets (never the clock). Sized so ten hard cubes spend well inside a
 // third of the 60 s wall on one CPU, with room for a slower machine and a harder final set.
-const PROBE_FIRST = 20_000; // probes for the first pass over a cube
-const PROBE_MORE = 15_000;  // probes per continuation pass that may find shorter solutions
-const MORE_ROUNDS = 3;      // continuation passes per cube
+const PROBE_FIRST = 6_000; // probes for the first pass over a cube
+const PROBE_MORE = 4_000;  // probes per continuation pass that may find shorter solutions
+const MORE_ROUNDS = 2;      // continuation passes per cube
 
 m2p.initFull();
 
