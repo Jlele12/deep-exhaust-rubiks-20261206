@@ -27,14 +27,21 @@ driven deeper than a first solution:
   match byte for byte. No clock reads, no randomness, no environment variation.
 
 All lookup tables are built at run time in about a second; the whole repository stays far
-under the 1 MiB cap, and one execution over the ten instances of a set spends well inside a
-third of the 60 s wall budget.
+under the 1 MiB cap, and one execution over the ten instances of a set spends well inside
+the 60 s wall budget (about 40% of it on the practice set, every bound a probe count).
 
 ## Local run on the practice set
 
 ```sh
 mkdir -p out && MAKEFUN_INPUT_DIR=<kit>/practice/input MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
+
+## Score
+
+On the competition's practice set (docker grade-local, two executions) the entry scores
+**750,507 / 1,000,000** — solutions of 15–20 moves, deterministic byte for byte across
+executions, slowest execution ~40% of the 60 s wall. The house baseline (make.fun's own
+two-phase 1.0.0, cubejs-derived) scored 564,967 on the previous run's practice set.
 
 ## Attribution
 
