@@ -23,7 +23,7 @@ const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 // Deterministic probe budgets (never the clock). Sized so ten hard cubes spend well inside a
 // third of the 60 s wall on one CPU, with room for a slower machine and a harder final set.
-const PROBE_FIRST = 6_000; // probes for the first pass over a cube
+const PROBE_FIRST = 8_000; // probes for the first pass over a cube
 const PROBE_MORE = 4_000;  // probes per continuation pass that may find shorter solutions
 const MORE_ROUNDS = 3;      // continuation passes per cube
 
@@ -35,10 +35,10 @@ for (const id of readdirSync(I).sort()) {
     const facelets = readFileSync(join(I, id, 'cube.txt'), 'utf8').trim();
     const search = new m2p.Search();
     let best = null;
-    let first = search.solution(facelets, 22, PROBE_FIRST, PROBE_FIRST);
+    let first = search.solution(facelets, 22, PROBE_FIRST, 0);
     if (typeof first === 'string' && !first.startsWith('Error')) best = first;
     for (let round = 0; round < MORE_ROUNDS; round++) {
-      const next = search.next(PROBE_MORE, PROBE_MORE);
+      const next = search.next(PROBE_MORE, 0);
       if (typeof next === 'string' && !next.startsWith('Error')) best = next;
       else break; // Error 7: the search space under the current best length is exhausted
     }
